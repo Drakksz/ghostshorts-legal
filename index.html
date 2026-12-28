@@ -3,26 +3,527 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>GhostShorts — Official App Information</title>
+  <title>GHOSTSHORTS — Official Desktop Creator Studio for Short-Form Vertical Video</title>
+  <meta name="description" content="GHOSTSHORTS is a Windows desktop creator studio for framing, captioning, reviewing, and publishing 9:16 vertical videos to TikTok via official Login Kit and Content Posting API." />
+  <link rel="icon" type="image/png" href="./assets/logo.png" />
   <style>
-    body { font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; background: #0b0f14; color: #e6edf3; max-width: 760px; margin: 48px auto; padding: 0 20px; line-height: 1.6; }
-    h1 { color: #38f2c8; margin-bottom: 8px; }
-    a { color: #38f2c8; text-decoration: none; }
+    :root {
+      --bg: #060a10;
+      --bg-alt: #0c121c;
+      --card: #111927;
+      --card-2: #162235;
+      --border: #22324a;
+      --accent: #2ee6c5;
+      --accent-blue: #38bdf8;
+      --pink: #fe2c55;
+      --text: #edf3fa;
+      --muted: #93a6be;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+      background:
+        radial-gradient(900px 480px at 85% -10%, rgba(46, 230, 197, 0.14), transparent 60%),
+        radial-gradient(700px 420px at 10% 10%, rgba(56, 189, 248, 0.10), transparent 60%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    a { color: var(--accent); text-decoration: none; }
     a:hover { text-decoration: underline; }
-    .card { background: #131a24; border: 1px solid #223044; border-radius: 12px; padding: 20px 24px; margin-top: 20px; }
-    ul { padding-left: 20px; }
+    .container { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+    header.topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(6, 10, 16, 0.88);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 68px;
+      gap: 20px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      font-size: 17px;
+    }
+    .brand img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      border: 1px solid rgba(46, 230, 197, 0.45);
+      object-fit: cover;
+    }
+    nav.links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+    }
+    nav.links a { color: var(--muted); font-weight: 500; }
+    nav.links a:hover { color: var(--text); text-decoration: none; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, filter 0.15s ease;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-primary {
+      background: linear-gradient(90deg, var(--accent), var(--accent-blue));
+      color: #041016;
+    }
+    .btn-outline {
+      background: rgba(17, 25, 39, 0.8);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .hero {
+      padding: 72px 0 56px;
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 42px;
+      align-items: center;
+    }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: rgba(46, 230, 197, 0.10);
+      border: 1px solid rgba(46, 230, 197, 0.32);
+      color: var(--accent);
+      font-size: 12.5px;
+      font-weight: 700;
+      margin-bottom: 18px;
+    }
+    .hero h1 {
+      margin: 0 0 18px;
+      font-size: clamp(32px, 4.4vw, 48px);
+      line-height: 1.12;
+      letter-spacing: -0.02em;
+    }
+    .hero p.lead {
+      margin: 0 0 28px;
+      font-size: 16.5px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+    .cta-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 28px;
+    }
+    .trust-strip {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px 18px;
+      font-size: 13px;
+      color: #cbd5e1;
+    }
+    .trust-strip div::before {
+      content: "✓ ";
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .preview-frame {
+      background: linear-gradient(145deg, #121c2c, #0a1019);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 12px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
+    }
+    .window-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 6px 10px;
+    }
+    .window-dots span {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: #2b3c56;
+    }
+    .window-dots span:nth-child(1) { background: #ef4444; }
+    .window-dots span:nth-child(2) { background: #f59e0b; }
+    .window-dots span:nth-child(3) { background: #22c55e; }
+    .window-dots small {
+      margin-left: 8px;
+      color: var(--muted);
+      font-size: 11.5px;
+      font-family: ui-monospace, Consolas, monospace;
+    }
+    .preview-frame img {
+      width: 100%;
+      display: block;
+      border-radius: 10px;
+      border: 1px solid #1d2b40;
+    }
+    section.block {
+      padding: 64px 0;
+      border-top: 1px solid rgba(34, 50, 74, 0.55);
+    }
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      margin: 0 0 10px;
+      font-size: clamp(24px, 3vw, 34px);
+      line-height: 1.2;
+    }
+    .section-head p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 15.5px;
+    }
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 22px;
+    }
+    .card h3 {
+      margin: 0 0 8px;
+      font-size: 16.5px;
+      color: #f8fafc;
+    }
+    .card p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .icon-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 18px;
+      margin-bottom: 14px;
+      background: rgba(46, 230, 197, 0.12);
+      border: 1px solid rgba(46, 230, 197, 0.3);
+      color: var(--accent);
+      font-weight: 800;
+    }
+    .step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-blue));
+      color: #041016;
+      font-weight: 800;
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .scope-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .scope-tag {
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      background: rgba(56, 189, 248, 0.10);
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      color: #bae6fd;
+    }
+    .specs-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .specs-table td {
+      padding: 11px 0;
+      border-bottom: 1px solid rgba(34, 50, 74, 0.7);
+    }
+    .specs-table td:first-child {
+      color: var(--muted);
+      width: 40%;
+    }
+    .faq-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px;
+      margin-bottom: 12px;
+    }
+    .faq-item h3 {
+      margin: 0 0 6px;
+      font-size: 15.5px;
+    }
+    .faq-item p {
+      margin: 0;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    footer {
+      border-top: 1px solid var(--border);
+      background: var(--bg-alt);
+      padding: 36px 0;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .footer-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    @media (max-width: 900px) {
+      .hero-grid, .grid-3, .grid-2 { grid-template-columns: 1fr; }
+      nav.links { display: none; }
+    }
   </style>
 </head>
 <body>
-  <h1>GHOSTSHORTS</h1>
-  <p>Desktop creator studio for preparing, captioning, and publishing original GhostShorts short-form vertical videos to authorized TikTok and YouTube creator accounts.</p>
-  <div class="card">
-    <h2>Legal &amp; Policy Documents</h2>
-    <ul>
-      <li><a href="./terms.html">Terms of Service</a></li>
-      <li><a href="./privacy.html">Privacy Policy</a></li>
-    </ul>
-  </div>
-  <p style="margin-top:32px;color:#8b949e;font-size:14px;">Operated by GhostShorts (@ghostshorts29 / @GhostTRBR).</p>
+  <header class="topbar">
+    <div class="container nav-inner">
+      <a class="brand" href="./index.html">
+        <img src="./assets/logo.png" alt="GHOSTSHORTS" />
+        <span>GHOSTSHORTS</span>
+      </a>
+      <nav class="links">
+        <a href="#features">Features</a>
+        <a href="#tiktok-integration">TikTok Integration</a>
+        <a href="#download">Desktop App</a>
+        <a href="#faq">FAQ</a>
+        <a href="./terms.html">Terms</a>
+        <a href="./privacy.html">Privacy</a>
+      </nav>
+      <a class="btn btn-primary" href="#download" style="padding:9px 16px;font-size:13px;">Windows Desktop v1.2</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Windows 10 / 11 Desktop Creator Studio</div>
+          <h1>Edit, review, and publish 9:16 vertical videos directly to TikTok.</h1>
+          <p class="lead">
+            <strong>GHOSTSHORTS</strong> is a local-first Windows desktop video studio built for creators.
+            Prepare 1080&times;1920 vertical videos with word-level subtitles, preview every frame locally,
+            review captions and privacy settings, and publish directly to your authorized TikTok account
+            via official TikTok Login Kit and Content Posting API.
+          </p>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="#download">Download GHOSTSHORTS v1.2</a>
+            <a class="btn btn-outline" href="#tiktok-integration">How TikTok Publishing Works</a>
+          </div>
+          <div class="trust-strip">
+            <div>100% local FFmpeg rendering</div>
+            <div>Official OAuth 2.0 + PKCE login</div>
+            <div>Manual creator review &amp; consent</div>
+            <div>Zero third-party cloud uploads</div>
+          </div>
+        </div>
+        <div class="preview-frame">
+          <div class="window-dots">
+            <span></span><span></span><span></span>
+            <small>GHOSTSHORTS Desktop Creator Studio &middot; v1.2.0</small>
+          </div>
+          <img src="./assets/studio-preview.png" alt="GHOSTSHORTS Desktop Creator Studio interface showing local video preview, TikTok OAuth connection, privacy selector, and manual publish controls" />
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="features">
+      <div class="container">
+        <div class="section-head">
+          <h2>Built for creators who want full control on desktop</h2>
+          <p>Every stage from 9:16 framing to final creator-approved TikTok publishing runs transparently on your own Windows workstation.</p>
+        </div>
+        <div class="grid-3">
+          <article class="card">
+            <div class="icon-badge">9:16</div>
+            <h3>Vertical Video Framing</h3>
+            <p>Export crisp 1080&times;1920 H.264 / AAC 48 kHz vertical videos tuned for mobile viewing with real-time desktop preview before rendering.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">CC</div>
+            <h3>Synchronized Subtitles</h3>
+            <p>Generate and edit timed word-level captions locally with customizable typography, high-contrast styling, and safe-zone layout margins.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">ID</div>
+            <h3>Official TikTok Login Kit</h3>
+            <p>Authenticate your creator account securely via TikTok OAuth 2.0 with PKCE S256 (<code>user.info.basic</code>) to display your connected handle and profile.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">UX</div>
+            <h3>Explicit Creator Review</h3>
+            <p>Preview each finished video, edit the caption, choose privacy level dynamically from <code>creator_info/query</code>, and toggle Comment, Duet, Stitch, and Commercial Disclosure before publishing.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">API</div>
+            <h3>Direct Post &amp; Drafts Inbox</h3>
+            <p>Publish directly to your TikTok profile (<code>video.publish</code>) or upload to your TikTok Drafts Inbox (<code>video.upload</code>) for final edits inside the TikTok mobile app.</p>
+          </article>
+          <article class="card">
+            <div class="icon-badge">PC</div>
+            <h3>Local-First Privacy</h3>
+            <p>Your media files and OAuth tokens stay strictly on your local computer. GHOSTSHORTS only communicates directly with official TikTok API endpoints.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="tiktok-integration">
+      <div class="container">
+        <div class="section-head">
+          <h2>Transparent TikTok API workflow with creator consent</h2>
+          <p>GHOSTSHORTS never posts without your explicit manual action. Every upload follows TikTok's Content Posting API and Direct Post UX guidelines step by step.</p>
+        </div>
+        <div class="grid-2">
+          <article class="card">
+            <div class="step-num">1</div>
+            <h3>Connect via TikTok OAuth 2.0 + PKCE</h3>
+            <p>Click <strong>Log in with TikTok</strong> inside GHOSTSHORTS to authorize your account on TikTok's official consent screen. GHOSTSHORTS reads your basic profile via <code>GET /v2/user/info/</code> and loads your live publishing capabilities via <code>POST /v2/post/publish/creator_info/query/</code>.</p>
+            <div class="scope-list">
+              <span class="scope-tag">user.info.basic</span>
+            </div>
+          </article>
+          <article class="card">
+            <div class="step-num">2</div>
+            <h3>Select &amp; Preview Your Local Video</h3>
+            <p>Pick any locally rendered vertical MP4 from your project folder and play it inside the built-in 9:16 preview player so you can verify audio, subtitles, and framing before sending anything to TikTok.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">3</div>
+            <h3>Choose Privacy, Interactions &amp; Consent</h3>
+            <p>Edit your caption, select a privacy level returned by <code>creator_info/query</code>, optionally enable Comments, Duet, Stitch, or Commercial Content Disclosure, and confirm TikTok's Music Usage Confirmation.</p>
+          </article>
+          <article class="card">
+            <div class="step-num">4</div>
+            <h3>Publish or Save to Drafts Inbox</h3>
+            <p>Click <strong>Publish to TikTok</strong> for Direct Post (<code>/v2/post/publish/video/init/</code>) or <strong>Send to Drafts Inbox</strong> (<code>/v2/post/publish/inbox/video/init/</code>), then watch live chunk upload and status verification via <code>/v2/post/publish/status/fetch/</code>.</p>
+            <div class="scope-list">
+              <span class="scope-tag">video.publish</span>
+              <span class="scope-tag">video.upload</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="download">
+      <div class="container">
+        <div class="section-head">
+          <h2>GHOSTSHORTS Desktop for Windows</h2>
+          <p>Lightweight native desktop studio built for Windows 10 and Windows 11 creators.</p>
+        </div>
+        <div class="grid-2">
+          <div class="card">
+            <h3>Release v1.2.0 (Windows x64)</h3>
+            <p style="margin-bottom:18px;">Includes the local 9:16 vertical studio, subtitle editor, FFmpeg rendering pipeline, and the official TikTok Login Kit &amp; Content Posting API publisher.</p>
+            <table class="specs-table">
+              <tr><td>Operating System</td><td>Windows 10 / Windows 11 (64-bit)</td></tr>
+              <tr><td>Video Output</td><td>1080&times;1920 MP4 (H.264 High, AAC 48 kHz)</td></tr>
+              <tr><td>TikTok Integration</td><td>OAuth 2.0 PKCE &middot; Content Posting API v2</td></tr>
+              <tr><td>Data Storage</td><td>100% Local on User Device</td></tr>
+              <tr><td>Maintainer</td><td>GhostShorts (@ghostshorts29)</td></tr>
+            </table>
+          </div>
+          <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+            <div>
+              <h3>Security &amp; Compliance Commitments</h3>
+              <p style="margin-bottom:14px;">GHOSTSHORTS is designed strictly for authorized creator publishing with transparent permissions:</p>
+              <ul style="margin:0;padding-left:20px;color:var(--muted);font-size:14px;line-height:1.8;">
+                <li>Explicit OAuth 2.0 consent using PKCE S256 with local loopback callback.</li>
+                <li>Privacy level and interaction toggles dynamically enforced from TikTok's <code>creator_info/query</code>.</li>
+                <li>One-click account disconnection and immediate local token deletion.</li>
+                <li>Zero analytics trackers, zero third-party resale, and zero remote token storage.</li>
+              </ul>
+            </div>
+            <div style="margin-top:22px;display:flex;flex-wrap:wrap;gap:12px;">
+              <a class="btn btn-primary" href="https://github.com/Drakksz" target="_blank" rel="noreferrer">Developer Profile on GitHub</a>
+              <a class="btn btn-outline" href="./privacy.html">Read Privacy Policy</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="block" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers about how GHOSTSHORTS handles your TikTok account and video files.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Does GHOSTSHORTS upload videos automatically without my review?</h3>
+          <p>No. Inside GHOSTSHORTS Desktop Creator Studio, every TikTok upload requires you to preview the video, review or edit the caption, select your privacy and interaction settings, confirm TikTok's Music Usage Confirmation, and manually click Publish.</p>
+        </div>
+        <div class="faq-item">
+          <h3>Where are my videos and TikTok OAuth tokens stored?</h3>
+          <p>Exclusively on your local Windows computer. Videos are uploaded directly from your PC to official TikTok API servers (<code>open.tiktokapis.com</code>) only when you initiate a publish action.</p>
+        </div>
+        <div class="faq-item">
+          <h3>How do I disconnect my TikTok account or delete stored data?</h3>
+          <p>Click <strong>Disconnect</strong> inside GHOSTSHORTS at any time to delete the local OAuth token immediately, or revoke access from your TikTok app settings under Security &rarr; Manage app permissions.</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-row">
+      <div>
+        <strong style="color:var(--text);">GHOSTSHORTS</strong> &middot; Official Desktop Creator Studio &copy; 2026
+      </div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/Drakksz" target="_blank" rel="noreferrer">Contact &amp; Support</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
